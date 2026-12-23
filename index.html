@@ -1,947 +1,1068 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DESPINA.INC — Fine Art Portraiture & Editorial</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Tracked Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E0E0E',
+            'obsidian-elevated': '#141413',
+            alabaster: '#F4F1EC',
+            stone: '#9E9A93',
+            hairline: '#262522',
+            bone: '#F2EFE9',
+            'bone-ink': '#1A1917',
+            'bone-muted': '#6B665E',
+            'bone-hairline': '#D8D3CA',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            'widest-editorial': '0.26em',
+            'wide-editorial': '0.16em',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg-dark: #0d0d0d;
-      --bg-dark-elevated: #141414;
-      --text-light: #f0ece4;
-      --text-muted: #9a958d;
-      --border-dark: rgba(240, 236, 228, 0.12);
-
-      --bg-bone: #ece7de;
-      --text-bone: #181715;
-      --text-bone-muted: #5c5750;
-      --border-bone: rgba(24, 23, 21, 0.14);
-
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      font-family: var(--font-sans);
-      font-weight: 300;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
+    /* Base styling & subtle film grain aesthetic */
+    html, body {
+      background-color: #0E0E0E;
+      color: #F4F1EC;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    ::selection {
+      background-color: #F4F1EC;
+      color: #0E0E0E;
     }
 
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* Navigation */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 1.5rem 3vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(to bottom, rgba(13, 13, 13, 0.92), rgba(13, 13, 13, 0));
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(240, 236, 228, 0.05);
-    }
-
-    .brand {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-weight: 400;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    nav.links {
-      display: flex;
-      gap: 1.8rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    nav.links a:hover {
-      color: var(--text-light);
-    }
-
-    .nav-utils {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--border-dark);
-    }
-
-    .ig-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      opacity: 0.85;
-      transition: opacity 0.25s ease;
-    }
-
-    .ig-link:hover {
-      opacity: 1;
-    }
-
-    .ig-link svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-    }
-
-    .lang-switch button {
-      background: none;
-      border: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
-      opacity: 0.45;
-      transition: opacity 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-switch button.active,
-    .lang-switch button:hover {
-      opacity: 1;
-      color: var(--text-light);
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
-      padding: 7rem 3vw 4rem;
-      gap: 4vw;
-      background: var(--bg-dark);
-    }
-
-    .hero-copy {
-      max-width: 600px;
-    }
-
-    .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 1.6rem;
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.8rem, 5.4vw, 5.2rem);
-      line-height: 1.04;
-      font-weight: 300;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.8rem;
-    }
-
-    .hero p {
-      font-size: 0.98rem;
-      line-height: 1.8;
-      color: var(--text-muted);
-      max-width: 46ch;
-      margin-bottom: 2.6rem;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-outline {
-      display: inline-block;
-      padding: 0.9rem 1.8rem;
-      border: 1px solid var(--border-dark);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .btn-outline:hover {
-      background: var(--text-light);
-      color: var(--bg-dark);
-      border-color: var(--text-light);
-    }
-
-    .hero-frame {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-dark-elevated);
-      aspect-ratio: 4 / 5;
-      max-height: 82vh;
-      width: 100%;
-    }
-
-    .hero-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.06);
-      transition: transform 1.2s ease, filter 0.6s ease;
-    }
-
-    .hero-frame:hover img {
-      transform: scale(1.03);
-      filter: grayscale(20%) contrast(1.04);
-    }
-
-    /* Portfolio Gallery */
-    .section {
-      padding: 6rem 3vw;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 2rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border-dark);
-      margin-bottom: 3.5rem;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.6vw, 3.2rem);
-      font-weight: 300;
-      letter-spacing: 0.02em;
-    }
-
-    .filters {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid transparent;
-      transition: color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      color: var(--text-light);
-      border-color: var(--text-light);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.2rem;
-    }
-
-    .gallery-card {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .gallery-thumb {
-      overflow: hidden;
-      background: var(--bg-dark-elevated);
-      aspect-ratio: 4 / 5;
-    }
-
-    .gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    }
-
-    .gallery-card:hover .gallery-thumb img {
-      transform: scale(1.04);
-      opacity: 0.88;
-    }
-
-    .gallery-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-    }
-
-    .gallery-meta .title {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-    }
-
-    .gallery-meta .cat {
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    /* Warm Bone Editorial Section: Private Sittings */
-    .bone-section {
-      background: var(--bg-bone);
-      color: var(--text-bone);
-      padding: 7rem 3vw;
-    }
-
-    .bone-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6vw;
-      align-items: center;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    .bone-image {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: #ded8cd;
-    }
-
-    .bone-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .bone-copy .eyebrow {
-      color: var(--text-bone-muted);
-    }
-
-    .bone-copy h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.2rem, 4vw, 3.6rem);
-      font-weight: 300;
-      line-height: 1.08;
-      margin-bottom: 1.6rem;
-    }
-
-    .bone-copy p {
-      font-size: 0.96rem;
-      line-height: 1.85;
-      color: var(--text-bone-muted);
-      margin-bottom: 1.4rem;
-      max-width: 52ch;
-    }
-
-    .sitting-details {
-      margin-top: 2.2rem;
-      border-top: 1px solid var(--border-bone);
-      padding-top: 1.6rem;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.4rem;
-      font-size: 0.8rem;
-    }
-
-    .sitting-details strong {
-      display: block;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.68rem;
-      margin-bottom: 0.35rem;
-      color: var(--text-bone);
-    }
-
-    .sitting-details span {
-      color: var(--text-bone-muted);
-      line-height: 1.5;
-    }
-
-    /* Contact / Inquiry */
-    .contact-section {
-      background: var(--bg-dark);
-      padding: 7rem 3vw 5rem;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 6vw;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .contact-info h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.4vw, 3.1rem);
-      font-weight: 300;
-      margin-bottom: 1.2rem;
-    }
-
-    .contact-info p {
-      color: var(--text-muted);
-      line-height: 1.8;
-      font-size: 0.95rem;
-      max-width: 42ch;
-      margin-bottom: 2.2rem;
-    }
-
-    .contact-direct {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-    }
-
-    .contact-direct a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      width: fit-content;
-      color: var(--text-light);
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
-    }
-
-    .contact-direct a:hover {
-      opacity: 1;
-    }
-
-    form.inquiry-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.6rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .field label {
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .field input,
-    .field textarea {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--border-dark);
-      color: var(--text-light);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      padding: 0.65rem 0;
-      outline: none;
-      transition: border-color 0.25s ease;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--text-light);
-    }
-
-    .field textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .submit-btn {
-      align-self: flex-start;
-      background: var(--text-light);
-      color: var(--bg-dark);
-      border: none;
-      padding: 0.95rem 2.2rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.25s ease;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.85;
-    }
-
-    /* Footer */
-    footer {
-      padding: 2.5rem 3vw;
-      border-top: 1px solid var(--border-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Lightbox */
-    .lightbox {
+    /* Subtle photographic film grain overlay */
+    .grain-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 10, 0.96);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(244, 241, 236, 0.8) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
     }
 
-    .lightbox.open {
-      display: flex;
+    /* Slow gallery reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .lightbox-inner {
-      max-width: 900px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .lightbox img {
-      max-height: 78vh;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .lightbox-caption {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      letter-spacing: 0.04em;
-      color: var(--text-light);
-    }
-
-    .lightbox-close,
-    .lightbox-prev,
-    .lightbox-next {
-      position: fixed;
-      background: none;
-      border: none;
-      color: var(--text-light);
-      font-size: 1.6rem;
-      cursor: pointer;
-      opacity: 0.65;
-      transition: opacity 0.2s ease;
-      padding: 0.6rem;
-    }
-
-    .lightbox-close:hover,
-    .lightbox-prev:hover,
-    .lightbox-next:hover {
+    .reveal.is-visible {
       opacity: 1;
+      transform: translateY(0);
     }
 
-    .lightbox-close { top: 1.5rem; right: 2rem; }
-    .lightbox-prev { left: 2rem; top: 50%; transform: translateY(-50%); }
-    .lightbox-next { right: 2rem; top: 50%; transform: translateY(-50%); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero,
-      .bone-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      nav.links {
-        display: none;
-      }
-
-      .nav-utils {
-        border-left: none;
-        padding-left: 0;
-      }
+    /* Portfolio image hover zoom (very subtle, gallery-like) */
+    .gallery-img-wrap {
+      overflow: hidden;
+      background-color: #161514;
+      position: relative;
+    }
+    .gallery-img-wrap img {
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease, opacity 0.6s ease;
+    }
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.035);
     }
 
-    @media (max-width: 600px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Minimal underline nav link */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
 
-      .ig-link span {
-        display: none;
-      }
+    /* Minimal underline inputs */
+    .editorial-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #262522;
+      color: #F4F1EC;
+      padding: 0.85rem 0;
+      width: 100%;
+      font-size: 0.875rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      transition: border-color 0.4s ease;
+      outline: none;
+      border-radius: 0;
+    }
+    .editorial-input:focus {
+      border-bottom-color: #F4F1EC;
+    }
+    .editorial-input::placeholder {
+      color: #6B665E;
+    }
+    select.editorial-input option {
+      background-color: #0E0E0E;
+      color: #F4F1EC;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0E0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2A27;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #47443E;
+    }
+
+    /* Scroll cue animation */
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      70% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .animate-scroll-line {
+      animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
   </style>
 </head>
-<body>
+<body class="bg-obsidian text-alabaster selection:bg-alabaster selection:text-obsidian">
 
-  <!-- Header -->
-  <header>
-    <a href="#" class="brand">DESPINA.INC</a>
-    <div class="nav-right">
-      <nav class="links">
-        <a href="#archive" data-en="Archive" data-es="Archivo">Archive</a>
-        <a href="#private-sittings" data-en="Private Sittings" data-es="Sesiones Privadas">Private Sittings</a>
-        <a href="#inquire" data-en="Inquire" data-es="Contacto">Inquire</a>
-      </nav>
-      <div class="nav-utils">
-        <a href="https://instagram.com/despina.inc" target="_blank" rel="noopener noreferrer" class="ig-link" aria-label="Instagram @despina.inc">
-          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>@despina.inc</span>
-        </a>
-        <div class="lang-switch" aria-label="Language switcher">
-          <button type="button" id="btn-en" class="active" onclick="setLang('en')">ENG</button>
-          <span>/</span>
-          <button type="button" id="btn-es" onclick="setLang('es')">ESP</button>
+  <!-- Subtle Film Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed Minimalist Navigation -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700">
+    <div class="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between">
+      <!-- Left: Wordmark -->
+      <a href="#hero" class="group flex items-baseline gap-2.5 text-alabaster z-50">
+        <span class="font-serif text-lg sm:text-xl tracking-[0.22em] font-light uppercase">Despina.Inc</span>
+        <span class="hidden sm:inline text-[9px] tracking-widest-editorial text-stone uppercase font-light">@despina.inc</span>
+      </a>
+
+      <!-- Center/Right: Desktop Navigation + Language Tab -->
+      <div class="hidden md:flex items-center gap-8 lg:gap-10">
+        <nav class="flex items-center gap-8 lg:gap-10 text-[10px] tracking-widest-editorial uppercase font-light text-alabaster/85">
+          <a href="#portfolio" data-i18n="navPortfolio" class="nav-link hover:text-alabaster transition-colors">Portfolio</a>
+          <a href="#manifesto" data-i18n="navManifesto" class="nav-link hover:text-alabaster transition-colors">Fine Art</a>
+          <a href="#commissions" data-i18n="navSittings" class="nav-link hover:text-alabaster transition-colors">Private Sittings</a>
+          <a href="#about" data-i18n="navAbout" class="nav-link hover:text-alabaster transition-colors">About</a>
+          <a href="#contact" data-i18n="navContact" class="nav-link hover:text-alabaster transition-colors">Contact</a>
+        </nav>
+
+        <!-- Language Switcher (ENG / ESP) -->
+        <div role="tablist" aria-label="Language selector" class="flex items-center border border-hairline bg-obsidian/70 text-[9px] tracking-widest-editorial uppercase">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 bg-alabaster text-obsidian font-medium transition-colors cursor-pointer">ENG</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1.5 text-stone hover:text-alabaster font-light transition-colors cursor-pointer">ESP</button>
         </div>
       </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden z-50 flex flex-col justify-center items-end gap-1.5 w-10 h-10 p-2">
+        <span id="burger-top" class="block w-6 h-[1px] bg-alabaster transition-all duration-300"></span>
+        <span id="burger-bottom" class="block w-4 h-[1px] bg-alabaster transition-all duration-300"></span>
+      </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow" data-en="Fine Art Portraiture · Editorial · London" data-es="Retrato de Autor · Editorial · Londres">
-        Fine Art Portraiture · Editorial · London
-      </div>
-      <h1 data-en="Quiet light, timeless presence." data-es="Luz sobria, presencia atemporal.">
-        Quiet light, timeless presence.
-      </h1>
-      <p data-en="Luxury portraiture and fashion editorial crafted with sculptural chiaroscuro, muted tonal palettes, and an intimate monograph sensibility."
-         data-es="Retrato de autor y editorial de moda creados con claroscuro escultórico, paletas mates contenidas y una estética de monografía íntima.">
-        Luxury portraiture and fashion editorial crafted with sculptural chiaroscuro, muted tonal palettes, and an intimate monograph sensibility.
-      </p>
-      <div class="cta-row">
-        <a href="#archive" class="btn-outline" data-en="View Archive" data-es="Ver Archivo">View Archive</a>
-        <a href="#private-sittings" class="btn-outline" data-en="Private Sittings" data-es="Sesiones Privadas">Private Sittings</a>
-      </div>
-    </div>
-    <div class="hero-frame">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" alt="Despina.inc Fine Art Portrait" />
-    </div>
-  </section>
+  <!-- Full-Screen Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 bg-obsidian z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-500">
+    <nav class="flex flex-col items-center gap-7 text-center">
+      <a href="#portfolio" data-i18n="navPortfolio" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.14em] text-alabaster hover:text-stone transition-colors">Portfolio</a>
+      <a href="#manifesto" data-i18n="navManifesto" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.14em] text-alabaster hover:text-stone transition-colors">Fine Art</a>
+      <a href="#commissions" data-i18n="navSittings" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.14em] text-alabaster hover:text-stone transition-colors">Private Sittings</a>
+      <a href="#about" data-i18n="navAbout" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.14em] text-alabaster hover:text-stone transition-colors">About</a>
+      <a href="#contact" data-i18n="navContact" class="mobile-nav-link font-serif text-3xl font-light tracking-[0.14em] text-alabaster hover:text-stone transition-colors">Contact</a>
+    </nav>
 
-  <!-- Portfolio Archive -->
-  <section id="archive" class="section">
-    <div class="section-header">
-      <h2 class="section-title" data-en="Selected Archive" data-es="Archivo Seleccionado">Selected Archive</h2>
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all" data-en="All" data-es="Todo">All</button>
-        <button class="filter-btn" data-filter="editorial" data-en="Editorial" data-es="Editorial">Editorial</button>
-        <button class="filter-btn" data-filter="private" data-en="Private Sittings" data-es="Sesiones Privadas">Private Sittings</button>
-        <button class="filter-btn" data-filter="monochrome" data-en="Monochrome" data-es="Monocromo">Monochrome</button>
-      </div>
+    <!-- Mobile Language Switcher -->
+    <div role="tablist" aria-label="Language selector" class="mt-10 flex items-center border border-hairline text-[10px] tracking-widest-editorial uppercase">
+      <button type="button" data-lang="en" class="lang-btn px-4 py-2 bg-alabaster text-obsidian font-medium transition-colors cursor-pointer">ENG</button>
+      <button type="button" data-lang="es" class="lang-btn px-4 py-2 text-stone hover:text-alabaster font-light transition-colors cursor-pointer">ESP</button>
     </div>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </section>
 
-  <!-- Private Sittings (Warm Bone Monograph Section) -->
-  <section id="private-sittings" class="bone-section">
-    <div class="bone-grid">
-      <div class="bone-image">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85" alt="Private Sitting Portrait — Despina.inc" />
+    <p class="mt-10 text-[10px] tracking-widest-editorial uppercase text-stone font-light">
+      Northampton · London · International
+    </p>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative w-full min-h-screen flex flex-col justify-end items-center overflow-hidden bg-obsidian">
+      <!-- Background Hero Portrait -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=2200&q=85"
+          onerror="this.onerror=null; this.src='https://placehold.co/1920x1200/121110/6b665e?text=DESPINA.INC';"
+          alt="Chiaroscuro fine art portrait by DESPINA.INC"
+          class="w-full h-full object-cover object-[50%_22%] filter brightness-[0.58] contrast-[1.08] saturate-[0.72] scale-[1.02]"
+        />
+        <!-- Painterly vignette & bottom gradient for serene legibility -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-transparent to-obsidian"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#0E0E0E_100%)] opacity-75"></div>
       </div>
-      <div class="bone-copy">
-        <div class="eyebrow" data-en="Personal Portrait · By Appointment" data-es="Retrato de Autor · Con Cita Previa">
-          Personal Portrait · By Appointment
-        </div>
-        <h2 data-en="Private Sittings" data-es="Sesiones Privadas">Private Sittings</h2>
-        <p data-en="Each private sitting is an unhurried, museum-grade portrait experience designed for individuals, artists, and families seeking enduring visual heirloom pieces."
-           data-es="Cada sesión privada es una experiencia de retrato pausada y de calidad de museo, pensada para personas, artistas y familias que buscan piezas visuales perdurables.">
-          Each private sitting is an unhurried, museum-grade portrait experience designed for individuals, artists, and families seeking enduring visual heirloom pieces.
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center pb-20 sm:pb-24">
+        <p data-i18n="heroLocation" class="text-[10px] sm:text-[11px] tracking-widest-editorial uppercase text-alabaster/75 font-light mb-5 sm:mb-6">
+          Northampton  ·  London  ·  International
         </p>
-        <p data-en="Shot on location or in studio with controlled sculptural lighting, every series concludes with hand-retouched archival master files and bespoke fine-art print options."
-           data-es="Realizadas en estudio o locación con iluminación escultórica controlada, cada serie concluye con archivos maestros retocados a mano y opciones de impresión fine art.">
-          Shot on location or in studio with controlled sculptural lighting, every series concludes with hand-retouched archival master files and bespoke fine-art print options.
+        <h1 data-i18n-html="heroTitle" class="font-serif font-light text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[1.05] tracking-[0.04em] text-alabaster mb-6">
+          Fine Art Portraiture<br />
+          <span class="italic font-light text-alabaster/90">& Editorial</span>
+        </h1>
+        <p data-i18n="heroSubtitle" class="text-xs sm:text-sm font-light tracking-[0.08em] text-stone max-w-md mx-auto leading-relaxed">
+          Retrato de autor shaped by chiaroscuro light, quiet stillness, and archival matte tones.
         </p>
-        <div class="sitting-details">
-          <div>
-            <strong data-en="Availability" data-es="Disponibilidad">Availability</strong>
-            <span data-en="London, UK & International Travel" data-es="Londres, Reino Unido y viajes internacionales">London, UK & International Travel</span>
-          </div>
-          <div>
-            <strong data-en="Deliverables" data-es="Entregables">Deliverables</strong>
-            <span data-en="Master Digital Files & Archival Prints" data-es="Archivos Digitales Maestros e Impresiones">Master Digital Files & Archival Prints</span>
+
+        <!-- Minimal Scroll Cue -->
+        <div class="mt-12 sm:mt-14 flex flex-col items-center gap-3">
+          <a href="#portfolio" data-i18n="heroCta" class="text-[9px] tracking-widest-editorial uppercase text-stone hover:text-alabaster transition-colors">
+            Explore Works
+          </a>
+          <div class="w-[1px] h-12 bg-hairline overflow-hidden relative">
+            <div class="w-full h-full bg-alabaster/80 animate-scroll-line"></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact / Inquiry -->
-  <section id="inquire" class="contact-section">
-    <div class="contact-grid">
-      <div class="contact-info">
-        <h2 data-en="Studio Inquiries" data-es="Consultas del Estudio">Studio Inquiries</h2>
-        <p data-en="For editorial bookings, brand campaigns, or to reserve a private sitting, write directly or submit the inquiry form."
-           data-es="Para reservas editoriales, campañas de marca o para agendar una sesión privada, escribe directamente o completa el formulario.">
-          For editorial bookings, brand campaigns, or to reserve a private sitting, write directly or submit the inquiry form.
-        </p>
-        <div class="contact-direct">
-          <a href="mailto:spinadigital@gmail.com">spinadigital@gmail.com</a>
-          <a href="https://instagram.com/despina.inc" target="_blank" rel="noopener noreferrer" aria-label="Instagram @despina.inc">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <span>@despina.inc</span>
+    <!-- 2. SELECTED WORKS / PORTFOLIO (Asymmetrical Gallery) -->
+    <section id="portfolio" class="py-24 sm:py-32 lg:py-40 bg-obsidian border-t border-hairline">
+      <div class="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
+
+        <!-- Section Header & Category Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16 sm:mb-24 reveal">
+          <div>
+            <p data-i18n="portfolioKicker" class="text-[10px] tracking-widest-editorial uppercase text-stone mb-4">Archive  /  Selected Works</p>
+            <h2 data-i18n-html="portfolioHeading" class="font-serif font-light text-3xl sm:text-5xl text-alabaster tracking-[0.03em]">
+              Curated <span class="italic">Monographs</span>
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="portfolio-filters" class="flex flex-wrap items-center gap-6 sm:gap-8 text-[10px] tracking-widest-editorial uppercase font-light">
+            <button data-filter="all" data-i18n="filterAll" class="filter-btn active nav-link text-alabaster transition-colors cursor-pointer">All</button>
+            <button data-filter="fine-art" data-i18n="filterFineArt" class="filter-btn nav-link text-stone hover:text-alabaster transition-colors cursor-pointer">Fine Art / Retrato de Autor</button>
+            <button data-filter="editorial" data-i18n="filterEditorial" class="filter-btn nav-link text-stone hover:text-alabaster transition-colors cursor-pointer">Editorial</button>
+            <button data-filter="private" data-i18n="filterPrivate" class="filter-btn nav-link text-stone hover:text-alabaster transition-colors cursor-pointer">Private Portraits</button>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Gallery Grid (Rendered by JS for seamless filtering & lightbox sync) -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-16 md:gap-x-10 lg:gap-x-14 items-start">
+          <!-- Gallery items injected via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHILOSOPHY / MANIFESTO ("Retrato de Autor") -->
+    <section id="manifesto" class="py-28 sm:py-36 lg:py-44 bg-obsidian border-t border-hairline">
+      <div class="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal">
+          <!-- Left Label -->
+          <div class="lg:col-span-4">
+            <p data-i18n="manifestoKicker" class="text-[10px] tracking-widest-editorial uppercase text-stone mb-4">Philosophy</p>
+            <h2 data-i18n-html="manifestoHeading" class="font-serif font-light text-3xl sm:text-4xl lg:text-5xl text-alabaster leading-tight">
+              Retrato <span class="italic">de Autor</span>
+            </h2>
+            <div class="w-12 h-[1px] bg-hairline mt-8"></div>
+          </div>
+
+          <!-- Right Editorial Statement -->
+          <div class="lg:col-span-8 space-y-8">
+            <p data-i18n="manifestoLead" class="font-serif font-light text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.35] text-alabaster/95 tracking-[0.01em]">
+              We approach portraiture not as documentation, but as a quiet study in light, shadow, and permanence.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 text-sm font-light leading-relaxed text-stone">
+              <p data-i18n="manifestoCol1">
+                Drawing lineage from Dutch chiaroscuro masters and contemporary fashion monographs, every sitting strips away the ephemeral. We sculpt form with directional light, allowing silence and posture to carry the emotional weight of the frame.
+              </p>
+              <p data-i18n="manifestoCol2">
+                Each photograph is hand-graded to timeless matte tones—restrained, painterly, and free from passing trends—crafted to exist as an enduring artwork on museum-grade cotton rag paper as effortlessly as it commands an editorial spread.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERSONAL PORTRAIT SITTINGS (Warm Bone / Linen Contrast Section) -->
+    <section id="commissions" class="py-28 sm:py-36 lg:py-44 bg-bone text-bone-ink border-t border-bone-hairline">
+      <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
+
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end mb-20 sm:mb-24 reveal">
+          <div class="lg:col-span-7">
+            <p data-i18n="sittingsKicker" class="text-[10px] tracking-widest-editorial uppercase text-bone-muted mb-4">Bespoke Experience</p>
+            <h2 data-i18n-html="sittingsHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-[0.02em] text-bone-ink">
+              Personal Portrait<br />
+              <span class="italic">Private Sittings</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p data-i18n="sittingsDesc" class="text-sm font-light leading-relaxed text-bone-muted max-w-md">
+              A strictly limited number of private sittings are accepted each season across our Northampton studio, London residences, and select international locations.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Step Sitting Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-bone-hairline reveal">
+          <!-- Step 01 -->
+          <div class="py-12 md:pr-10 border-b md:border-b-0 md:border-r border-bone-hairline flex flex-col justify-between">
+            <div>
+              <span data-i18n="step1Label" class="text-[10px] tracking-widest-editorial text-bone-muted uppercase block mb-8">01  /  Direction</span>
+              <h3 data-i18n="step1Title" class="font-serif text-2xl sm:text-3xl font-light text-bone-ink mb-5">Consultation & Concept</h3>
+              <p data-i18n="step1Desc" class="text-sm font-light leading-relaxed text-bone-muted">
+                Every portrait begins with an unhurried private conversation. Together we define mood, tonal palette, wardrobe styling, and architectural light direction—tailored to your personal story and intended display space.
+              </p>
+            </div>
+            <p data-i18n="step1Meta" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-bone-muted/80">In-Studio or Video</p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="py-12 md:px-10 border-b md:border-b-0 md:border-r border-bone-hairline flex flex-col justify-between">
+            <div>
+              <span data-i18n="step2Label" class="text-[10px] tracking-widest-editorial text-bone-muted uppercase block mb-8">02  /  Sitting</span>
+              <h3 data-i18n="step2Title" class="font-serif text-2xl sm:text-3xl font-light text-bone-ink mb-5">The Studio Session</h3>
+              <p data-i18n="step2Desc" class="text-sm font-light leading-relaxed text-bone-muted">
+                A calm, half-day or full-day sitting sculpted with bespoke continuous and strobe chiaroscuro lighting. No rushed poses—only deliberate direction, stillness, and tethered fine-art review as the portrait takes shape.
+              </p>
+            </div>
+            <p data-i18n="step2Meta" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-bone-muted/80">Northampton · London · On Location</p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="py-12 md:pl-10 flex flex-col justify-between">
+            <div>
+              <span data-i18n="step3Label" class="text-[10px] tracking-widest-editorial text-bone-muted uppercase block mb-8">03  /  Archival</span>
+              <h3 data-i18n="step3Title" class="font-serif text-2xl sm:text-3xl font-light text-bone-ink mb-5">Fine Art Retouching & Print</h3>
+              <p data-i18n="step3Desc" class="text-sm font-light leading-relaxed text-bone-muted">
+                Selected frames undergo meticulous painterly colour grading and archival finishing, delivered as museum-grade Hahnemühle pigment prints, bespoke framing options, and high-resolution master files.
+              </p>
+            </div>
+            <p data-i18n="step3Meta" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-bone-muted/80">Signed Archival Editions</p>
+          </div>
+        </div>
+
+        <!-- Private Sitting Inquiry CTA -->
+        <div class="mt-16 sm:mt-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-bone-hairline pt-10 reveal">
+          <p data-i18n="sittingsAvailability" class="font-serif italic text-xl text-bone-ink/85">
+            Available for Q1–Q2 2027 Private Sittings & Editorial Assignments.
+          </p>
+          <a href="#contact" class="inline-flex items-center justify-center gap-4 px-9 py-4 border border-bone-ink text-bone-ink text-[10px] tracking-widest-editorial uppercase font-normal hover:bg-bone-ink hover:text-bone transition-all duration-500 whitespace-nowrap">
+            <span data-i18n="sittingsCta">Request a Sitting</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
+    </section>
 
-      <form class="inquiry-form" action="mailto:spinadigital@gmail.com" method="post" enctype="text/plain">
-        <div class="field">
-          <label for="name" data-en="Name" data-es="Nombre">Name</label>
-          <input id="name" name="name" type="text" required />
+    <!-- 5. ABOUT & STUDIO -->
+    <section id="about" class="py-28 sm:py-36 lg:py-44 bg-obsidian border-t border-hairline">
+      <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center reveal">
+
+          <!-- Left Portrait -->
+          <div class="lg:col-span-5">
+            <div class="gallery-img-wrap aspect-[3/4] border border-hairline">
+              <img
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null; this.src='https://placehold.co/900x1200/141413/9e9a93?text=MAX+SPINA';"
+                alt="Max Spina — Creative Director of DESPINA.INC"
+                class="w-full h-full object-cover object-top filter grayscale contrast-[1.08] brightness-[0.88]"
+              />
+            </div>
+            <div class="mt-4 flex justify-between text-[10px] tracking-widest-editorial uppercase text-stone font-light">
+              <span>Max Spina</span>
+              <span data-i18n="aboutRole">Creative Direction</span>
+            </div>
+          </div>
+
+          <!-- Right Bio -->
+          <div class="lg:col-span-7 space-y-8">
+            <div>
+              <p data-i18n="aboutKicker" class="text-[10px] tracking-widest-editorial uppercase text-stone mb-4">About & Studio</p>
+              <h2 class="font-serif font-light text-4xl sm:text-5xl text-alabaster leading-tight">
+                DESPINA.INC Studio
+              </h2>
+            </div>
+
+            <p data-i18n-html="aboutLead" class="text-base sm:text-lg font-light leading-relaxed text-alabaster/88 max-w-2xl">
+              Led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, @despina.inc is an independent portraiture and fashion editorial studio rooted in Northampton and London, with over a decade of international sittings spanning Europe, South America, and Asia.
+            </p>
+
+            <p data-i18n="aboutBody" class="text-sm font-light leading-relaxed text-stone max-w-2xl">
+              Every project is anchored in architectural composition, sculptural chiaroscuro lighting, and restrained colour science. Whether producing an intimate private portrait, a luxury fashion monograph, or a campaign for discerning houses, the studio operates as a quiet sanctuary dedicated to enduring visual craft.
+            </p>
+
+            <!-- Minimal Studio Details Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 pt-8 border-t border-hairline max-w-2xl">
+              <div>
+                <p class="font-serif text-3xl text-alabaster font-light">10+</p>
+                <p data-i18n="statYears" class="text-[10px] tracking-widest-editorial uppercase text-stone mt-1">Years International</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl text-alabaster font-light">4</p>
+                <p data-i18n="statContinents" class="text-[10px] tracking-widest-editorial uppercase text-stone mt-1">Continents Worked</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="font-serif text-3xl text-alabaster font-light">UK</p>
+                <p data-i18n="statCities" class="text-[10px] tracking-widest-editorial uppercase text-stone mt-1">Northampton & London</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="email" data-en="Email" data-es="Correo Electrónico">Email</label>
-          <input id="email" name="email" type="email" required />
+      </div>
+    </section>
+
+    <!-- 6. CONTACT / PRIVATE INQUIRY -->
+    <section id="contact" class="py-28 sm:py-36 lg:py-44 bg-obsidian border-t border-hairline">
+      <div class="max-w-[1100px] mx-auto px-6 sm:px-10 lg:px-14">
+
+        <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-20 reveal">
+          <p data-i18n="contactKicker" class="text-[10px] tracking-widest-editorial uppercase text-stone mb-4">Private Inquiry</p>
+          <h2 data-i18n-html="contactHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-6xl text-alabaster mb-5">
+            Begin a <span class="italic">Conversation</span>
+          </h2>
+          <p data-i18n="contactDesc" class="text-sm font-light text-stone leading-relaxed">
+            For private portrait sittings, editorial bookings, and print acquisitions, please share a brief note below. All inquiries receive a personal response within 48 hours.
+          </p>
         </div>
-        <div class="field">
-          <label for="subject" data-en="Subject (Editorial / Private Sitting)" data-es="Asunto (Editorial / Sesión Privada)">Subject (Editorial / Private Sitting)</label>
-          <input id="subject" name="subject" type="text" />
+
+        <!-- Minimal Underline Form -->
+        <form id="inquiry-form" class="space-y-10 reveal">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+              <label for="name" data-i18n="labelName" class="block text-[10px] tracking-widest-editorial uppercase text-stone mb-2">Full Name *</label>
+              <input id="name" name="name" type="text" required placeholder="Elena Vance" class="editorial-input" />
+            </div>
+            <div>
+              <label for="email" data-i18n="labelEmail" class="block text-[10px] tracking-widest-editorial uppercase text-stone mb-2">Email Address *</label>
+              <input id="email" name="email" type="email" required placeholder="spinadigital@gmail.com" class="editorial-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+              <label for="commission-type" data-i18n="labelType" class="block text-[10px] tracking-widest-editorial uppercase text-stone mb-2">Sitting Type</label>
+              <select id="commission-type" name="commissionType" class="editorial-input cursor-pointer">
+                <option value="Private Portrait" data-i18n="optPrivate">Private Portrait</option>
+                <option value="Fine Art Sitting" data-i18n="optFineArt">Fine Art Sitting</option>
+                <option value="Editorial & Fashion" data-i18n="optEditorial">Editorial & Fashion</option>
+                <option value="Commercial" data-i18n="optCommercial">Commercial</option>
+              </select>
+            </div>
+            <div>
+              <label for="location" data-i18n="labelLocation" class="block text-[10px] tracking-widest-editorial uppercase text-stone mb-2">Preferred Location</label>
+              <select id="location" name="location" class="editorial-input cursor-pointer">
+                <option value="Northampton Studio" data-i18n="locNorthampton">Northampton Studio</option>
+                <option value="London" data-i18n="locLondon">London</option>
+                <option value="On Location" data-i18n="locInternational">On Location / International</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message" data-i18n="labelMessage" class="block text-[10px] tracking-widest-editorial uppercase text-stone mb-2">Message & Desired Timing *</label>
+            <textarea id="message" name="message" rows="4" required data-i18n-placeholder="placeholderMessage" placeholder="Tell us about your vision, intended use, or preferred dates..." class="editorial-input resize-none"></textarea>
+          </div>
+
+          <div class="pt-4 flex flex-col items-center">
+            <button type="submit" data-i18n="submitBtn" class="px-12 py-4 border border-alabaster text-alabaster text-[10px] tracking-widest-editorial uppercase font-light hover:bg-alabaster hover:text-obsidian transition-all duration-500 cursor-pointer">
+              Send Private Inquiry
+            </button>
+          </div>
+        </form>
+
+        <!-- Refined Submit Confirmation State -->
+        <div id="form-confirmation" class="hidden text-center py-16 px-6 border border-hairline bg-obsidian-elevated mt-8">
+          <p data-i18n="confirmKicker" class="text-[10px] tracking-widest-editorial uppercase text-stone mb-4">Inquiry Received</p>
+          <h3 data-i18n="confirmTitle" class="font-serif text-3xl sm:text-4xl font-light text-alabaster mb-4">Thank You</h3>
+          <p data-i18n="confirmBody" class="text-sm font-light text-stone max-w-md mx-auto leading-relaxed mb-8">
+            Your note has been received by the @despina.inc studio. Max Spina will respond personally within two business days.
+          </p>
+          <button id="reset-form-btn" type="button" data-i18n="resetBtn" class="text-[10px] tracking-widest-editorial uppercase text-alabaster nav-link cursor-pointer">
+            Send Another Message
+          </button>
         </div>
-        <div class="field">
-          <label for="message" data-en="Message" data-es="Mensaje">Message</label>
-          <textarea id="message" name="message" required></textarea>
-        </div>
-        <button type="submit" class="submit-btn" data-en="Send Inquiry" data-es="Enviar Consulta">Send Inquiry</button>
-      </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-hairline bg-obsidian py-12">
+    <div class="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col md:flex-row items-center justify-between gap-6 text-[10px] tracking-widest-editorial uppercase font-light text-stone">
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="https://instagram.com/despina.inc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-alabaster hover:text-stone transition-colors">
+          <!-- Monochrome Black & White Instagram Logo -->
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#F4F1EC" />
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="#0E0E0E" stroke-width="1.8" />
+            <circle cx="17.3" cy="6.7" r="1.25" fill="#0E0E0E" />
+          </svg>
+          <span>@despina.inc</span>
+        </a>
+        <span class="text-hairline">|</span>
+        <a href="mailto:spinadigital@gmail.com" class="hover:text-alabaster transition-colors">
+          spinadigital@gmail.com
+        </a>
+      </div>
+      <p>© <span id="year">2026</span> DESPINA.INC  ·  Northampton & London</p>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <span>© 2026 DESPINA.INC</span>
-    <a href="mailto:spinadigital@gmail.com">spinadigital@gmail.com</a>
-    <a href="https://instagram.com/despina.inc" target="_blank" rel="noopener noreferrer" class="ig-link" aria-label="Instagram @despina.inc">
-      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-      </svg>
-      <span>@despina.inc</span>
-    </a>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
-    <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+  <!-- Full-Screen Lightbox Viewer -->
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-obsidian/97 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col justify-between p-6 sm:p-10" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between text-[10px] tracking-widest-editorial uppercase text-stone">
+      <span id="lightbox-counter">01 / 08</span>
+      <button id="lightbox-close" aria-label="Close Lightbox" class="text-alabaster hover:text-stone transition-colors py-2 px-3 cursor-pointer">
+        <span data-i18n="lightboxClose">Close</span>  ×
+      </button>
     </div>
-    <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+
+    <!-- Center Image + Arrows -->
+    <div class="relative flex-1 flex items-center justify-center my-6 min-h-0">
+      <button id="lightbox-prev" aria-label="Previous Image" class="absolute left-0 sm:left-4 z-10 p-4 text-alabaster/70 hover:text-alabaster transition-colors text-2xl font-light cursor-pointer">
+        ←
+      </button>
+
+      <img id="lightbox-img" src="" alt="" class="max-h-[72vh] max-w-[85vw] object-contain border border-hairline/60 transition-opacity duration-300" />
+
+      <button id="lightbox-next" aria-label="Next Image" class="absolute right-0 sm:right-4 z-10 p-4 text-alabaster/70 hover:text-alabaster transition-colors text-2xl font-light cursor-pointer">
+        →
+      </button>
+    </div>
+
+    <!-- Bottom Caption & Technical Note -->
+    <div class="max-w-3xl mx-auto text-center">
+      <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-light text-alabaster tracking-[0.03em] mb-2"></h3>
+      <p id="lightbox-meta" class="text-[10px] tracking-widest-editorial uppercase text-stone font-light"></p>
+    </div>
   </div>
 
+  <!-- Application Script -->
   <script>
-    /* ============================================================
-       EASY PHOTO LIST — Swap URLs below with your own files:
-       e.g., src: "images/editorial-01.jpg"
-       ============================================================ */
-    const PORTFOLIO_ITEMS = [
+    const TRANSLATIONS = {
+      en: {
+        htmlLang: 'en',
+        navPortfolio: 'Portfolio',
+        navManifesto: 'Fine Art',
+        navSittings: 'Private Sittings',
+        navAbout: 'About',
+        navContact: 'Contact',
+        heroLocation: 'Northampton  ·  London  ·  International',
+        heroTitle: 'Fine Art Portraiture<br /><span class="italic font-light text-alabaster/90">& Editorial</span>',
+        heroSubtitle: 'Retrato de autor shaped by chiaroscuro light, quiet stillness, and archival matte tones.',
+        heroCta: 'Explore Works',
+        portfolioKicker: 'Archive  /  Selected Works',
+        portfolioHeading: 'Curated <span class="italic">Monographs</span>',
+        filterAll: 'All',
+        filterFineArt: 'Fine Art / Retrato de Autor',
+        filterEditorial: 'Editorial',
+        filterPrivate: 'Private Portraits',
+        manifestoKicker: 'Philosophy',
+        manifestoHeading: 'Retrato <span class="italic">de Autor</span>',
+        manifestoLead: 'We approach portraiture not as documentation, but as a quiet study in light, shadow, and permanence.',
+        manifestoCol1: 'Drawing lineage from Dutch chiaroscuro masters and contemporary fashion monographs, every sitting strips away the ephemeral. We sculpt form with directional light, allowing silence and posture to carry the emotional weight of the frame.',
+        manifestoCol2: 'Each photograph is hand-graded to timeless matte tones—restrained, painterly, and free from passing trends—crafted to exist as an enduring artwork on museum-grade cotton rag paper as effortlessly as it commands an editorial spread.',
+        sittingsKicker: 'Bespoke Experience',
+        sittingsHeading: 'Personal Portrait<br /><span class="italic">Private Sittings</span>',
+        sittingsDesc: 'A strictly limited number of private sittings are accepted each season across our Northampton studio, London residences, and select international locations.',
+        step1Label: '01  /  Direction',
+        step1Title: 'Consultation & Concept',
+        step1Desc: 'Every portrait begins with an unhurried private conversation. Together we define mood, tonal palette, wardrobe styling, and architectural light direction—tailored to your personal story and intended display space.',
+        step1Meta: 'In-Studio or Video',
+        step2Label: '02  /  Sitting',
+        step2Title: 'The Studio Session',
+        step2Desc: 'A calm, half-day or full-day sitting sculpted with bespoke continuous and strobe chiaroscuro lighting. No rushed poses—only deliberate direction, stillness, and tethered fine-art review as the portrait takes shape.',
+        step2Meta: 'Northampton · London · On Location',
+        step3Label: '03  /  Archival',
+        step3Title: 'Fine Art Retouching & Print',
+        step3Desc: 'Selected frames undergo meticulous painterly colour grading and archival finishing, delivered as museum-grade Hahnemühle pigment prints, bespoke framing options, and high-resolution master files.',
+        step3Meta: 'Signed Archival Editions',
+        sittingsAvailability: 'Available for Q1–Q2 2027 Private Sittings & Editorial Assignments.',
+        sittingsCta: 'Request a Sitting',
+        aboutRole: 'Creative Direction',
+        aboutKicker: 'About & Studio',
+        aboutLead: 'Led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, @despina.inc is an independent portraiture and fashion editorial studio rooted in Northampton and London, with over a decade of international sittings spanning Europe, South America, and Asia.',
+        aboutBody: 'Every project is anchored in architectural composition, sculptural chiaroscuro lighting, and restrained colour science. Whether producing an intimate private portrait, a luxury fashion monograph, or a campaign for discerning houses, the studio operates as a quiet sanctuary dedicated to enduring visual craft.',
+        statYears: 'Years International',
+        statContinents: 'Continents Worked',
+        statCities: 'Northampton & London',
+        contactKicker: 'Private Inquiry',
+        contactHeading: 'Begin a <span class="italic">Conversation</span>',
+        contactDesc: 'For private portrait sittings, editorial bookings, and print acquisitions, please share a brief note below. All inquiries receive a personal response within 48 hours.',
+        labelName: 'Full Name *',
+        labelEmail: 'Email Address *',
+        labelType: 'Sitting Type',
+        optPrivate: 'Private Portrait',
+        optFineArt: 'Fine Art Sitting',
+        optEditorial: 'Editorial & Fashion',
+        optCommercial: 'Commercial',
+        labelLocation: 'Preferred Location',
+        locNorthampton: 'Northampton Studio',
+        locLondon: 'London',
+        locInternational: 'On Location / International',
+        labelMessage: 'Message & Desired Timing *',
+        placeholderMessage: 'Tell us about your vision, intended use, or preferred dates...',
+        submitBtn: 'Send Private Inquiry',
+        confirmKicker: 'Inquiry Received',
+        confirmTitle: 'Thank You',
+        confirmBody: 'Your note has been received by the @despina.inc studio. Max Spina will respond personally within two business days.',
+        resetBtn: 'Send Another Message',
+        lightboxClose: 'Close',
+        categories: {
+          'fine-art': 'Fine Art / Retrato de Autor',
+          editorial: 'Editorial',
+          private: 'Private Portrait'
+        }
+      },
+      es: {
+        htmlLang: 'es',
+        navPortfolio: 'Portafolio',
+        navManifesto: 'Arte',
+        navSittings: 'Sesiones Privadas',
+        navAbout: 'Estudio',
+        navContact: 'Contacto',
+        heroLocation: 'Northampton  ·  Londres  ·  Internacional',
+        heroTitle: 'Retrato Fine Art<br /><span class="italic font-light text-alabaster/90">& Editorial</span>',
+        heroSubtitle: 'Retrato de autor moldeado por luz claroscuro, quietud serena y tonos mate de archivo.',
+        heroCta: 'Explorar Obras',
+        portfolioKicker: 'Archivo  /  Obras Seleccionadas',
+        portfolioHeading: 'Monografías <span class="italic">Curadas</span>',
+        filterAll: 'Todo',
+        filterFineArt: 'Fine Art / Retrato de Autor',
+        filterEditorial: 'Editorial',
+        filterPrivate: 'Retratos Privados',
+        manifestoKicker: 'Filosofía',
+        manifestoHeading: 'Retrato <span class="italic">de Autor</span>',
+        manifestoLead: 'Abordamos el retrato no como registro, sino como un estudio silencioso de luz, sombra y permanencia.',
+        manifestoCol1: 'Con raíz en los maestros del claroscuro y las monografías contemporáneas de moda, cada sesión aparta lo efímero. Esculpimos la forma con luz direccional para que el silencio y la postura sostengan el encuadre.',
+        manifestoCol2: 'Cada fotografía se etalona a mano en tonos mate atemporales—contenidos, pictóricos y ajenos a modas pasajeras—, pensados para perdurar en papel de algodón de archivo o en una publicación editorial.',
+        sittingsKicker: 'Experiencia a Medida',
+        sittingsHeading: 'Retrato Personal<br /><span class="italic">Sesiones Privadas</span>',
+        sittingsDesc: 'Cada temporada aceptamos un número estrictamente limitado de sesiones privadas en nuestro estudio de Northampton, residencias en Londres y destinos internacionales selectos.',
+        step1Label: '01  /  Dirección',
+        step1Title: 'Consulta y Concepto',
+        step1Desc: 'Todo retrato comienza con una conversación privada sin prisas. Definimos juntos el clima, la paleta tonal, el vestuario y la dirección lumínica según tu historia y el espacio donde vivirá la obra.',
+        step1Meta: 'En Estudio o Videollamada',
+        step2Label: '02  /  Sesión',
+        step2Title: 'La Jornada en Estudio',
+        step2Desc: 'Una sesión serena de media jornada o día completo con iluminación continua y estroboscópica de claroscuro. Sin poses apresuradas: dirección precisa, calma y revisión conectada en tiempo real.',
+        step2Meta: 'Northampton · Londres · En Locación',
+        step3Label: '03  /  Archivo',
+        step3Title: 'Retoque Fine Art e Impresión',
+        step3Desc: 'Las piezas elegidas reciben un etalonaje pictórico minucioso y acabado de archivo, entregadas en copias pigmentarias Hahnemühle de grado museo, enmarcación a medida y archivos maestros.',
+        step3Meta: 'Ediciones Firmadas de Archivo',
+        sittingsAvailability: 'Disponibilidad Q1–Q2 2027 para Sesiones Privadas y encargos editoriales.',
+        sittingsCta: 'Solicitar Sesión',
+        aboutRole: 'Dirección Creativa',
+        aboutKicker: 'Sobre el Estudio',
+        aboutLead: 'Dirigido por el fotógrafo y director creativo <strong class="font-normal text-alabaster">Max Spina</strong>, @despina.inc es un estudio independiente de retrato y editorial de moda entre Northampton y Londres, con más de una década de sesiones internacionales en Europa, Sudamérica y Asia.',
+        aboutBody: 'Cada proyecto se apoya en composición arquitectónica, luz claroscuro escultórica y ciencia del color contenida. Ya sea un retrato íntimo, una monografía de moda o una campaña, el estudio funciona como un refugio dedicado al oficio perdurable.',
+        statYears: 'Años Internacionales',
+        statContinents: 'Continentes',
+        statCities: 'Northampton y Londres',
+        contactKicker: 'Consulta Privada',
+        contactHeading: 'Iniciar una <span class="italic">Conversación</span>',
+        contactDesc: 'Para sesiones privadas, reservas editoriales y adquisición de copias, envíanos una nota breve. Todas las consultas reciben respuesta personal en 48 horas.',
+        labelName: 'Nombre Completo *',
+        labelEmail: 'Correo Electrónico *',
+        labelType: 'Tipo de Sesión',
+        optPrivate: 'Retrato Privado',
+        optFineArt: 'Sesión Fine Art',
+        optEditorial: 'Editorial y Moda',
+        optCommercial: 'Comercial',
+        labelLocation: 'Ubicación Preferida',
+        locNorthampton: 'Estudio Northampton',
+        locLondon: 'Londres',
+        locInternational: 'En Locación / Internacional',
+        labelMessage: 'Mensaje y Fechas Estimadas *',
+        placeholderMessage: 'Cuéntanos sobre tu visión, uso previsto o fechas preferidas...',
+        submitBtn: 'Enviar Consulta Privada',
+        confirmKicker: 'Consulta Recibida',
+        confirmTitle: 'Gracias',
+        confirmBody: 'Tu mensaje ha sido recibido por el estudio @despina.inc. Max Spina responderá personalmente en un plazo de dos días hábiles.',
+        resetBtn: 'Enviar Otro Mensaje',
+        lightboxClose: 'Cerrar',
+        categories: {
+          'fine-art': 'Fine Art / Retrato de Autor',
+          editorial: 'Editorial',
+          private: 'Retrato Privado'
+        }
+      }
+    };
+
+    // Curated portfolio archive data with varied aspect ratios and editorial layout spans
+    const PORTFOLIO_WORKS = [
       {
-        src: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85",
-        title: "Study I — Chiaroscuro",
+        id: 1,
+        title: "Study in Stillness IV",
+        category: "fine-art",
+        note: "Single softbox feathering · Medium Format · Northampton",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
+        aspect: "aspect-[4/5]",
+        colSpan: "md:col-span-5"
+      },
+      {
+        id: 2,
+        title: "Nocturne in Silk",
         category: "editorial",
-        label_en: "Editorial",
-        label_es: "Editorial"
+        note: "Low-key chiaroscuro · 85mm f/2.0 · London",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=85",
+        aspect: "aspect-[3/4]",
+        colSpan: "md:col-span-7 md:mt-16"
       },
       {
-        src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85",
-        title: "Private Portrait — IV",
+        id: 3,
+        title: "Monolith & Shadow",
+        category: "fine-art",
+        note: "Sculpted negative fill · Archival Matte · Studio",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=85",
+        aspect: "aspect-[16/10]",
+        colSpan: "md:col-span-8"
+      },
+      {
+        id: 4,
+        title: "Portrait of Julian",
         category: "private",
-        label_en: "Private Sitting",
-        label_es: "Sesión Privada"
+        note: "Private Sitting · Silver Gelatin Grade",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+        aspect: "aspect-[4/5]",
+        colSpan: "md:col-span-4 md:mt-12"
       },
       {
-        src: "https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1000&q=85",
-        title: "Nocturne Profile",
-        category: "monochrome",
-        label_en: "Monochrome",
-        label_es: "Monocromo"
+        id: 5,
+        title: "Alabaster Profile",
+        category: "fine-art",
+        note: "Painterly window light · 50mm · Northampton",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85",
+        aspect: "aspect-[3/4]",
+        colSpan: "md:col-span-4"
       },
       {
-        src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85",
-        title: "Quiet Form",
+        id: 6,
+        title: "Autumn Atelier",
         category: "editorial",
-        label_en: "Editorial",
-        label_es: "Editorial"
+        note: "Tonal editorial series · Medium Format · London",
+        image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=85",
+        aspect: "aspect-[4/5]",
+        colSpan: "md:col-span-5 md:mt-20"
       },
       {
-        src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=85",
-        title: "Monograph — II",
+        id: 7,
+        title: "Velvet Quietude",
         category: "private",
-        label_en: "Private Sitting",
-        label_es: "Sesión Privada"
+        note: "Private Sitting · Warm Matte Finish",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=85",
+        aspect: "aspect-[3/4]",
+        colSpan: "md:col-span-3"
       },
       {
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=85",
-        title: "Silver Shadow",
-        category: "monochrome",
-        label_en: "Monochrome",
-        label_es: "Monocromo"
+        id: 8,
+        title: "Solstice Silhouette",
+        category: "editorial",
+        note: "Architectural backlight · 110mm f/2.8 · Europe",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85",
+        aspect: "aspect-[16/10]",
+        colSpan: "md:col-span-10 md:col-start-2 mt-4"
       }
     ];
 
-    let currentLang = 'en';
-    let currentFilter = 'all';
-    let visibleItems = [...PORTFOLIO_ITEMS];
-    let currentIndex = 0;
+    let currentLang = "en";
+    let activeFilter = "all";
+    let filteredWorks = [...PORTFOLIO_WORKS];
+    let currentLightboxIndex = 0;
 
-    const galleryGrid = document.getElementById('galleryGrid');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
+    const galleryGrid = document.getElementById("gallery-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const header = document.getElementById("site-header");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const burgerTop = document.getElementById("burger-top");
+    const burgerBottom = document.getElementById("burger-bottom");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
 
-    function renderGallery() {
-      visibleItems = currentFilter === 'all'
-        ? [...PORTFOLIO_ITEMS]
-        : PORTFOLIO_ITEMS.filter(item => item.category === currentFilter);
+    // Lightbox elements
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxMeta = document.getElementById("lightbox-meta");
+    const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
 
-      galleryGrid.innerHTML = '';
-      visibleItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'gallery-card';
-        const catLabel = currentLang === 'en' ? item.label_en : item.label_es;
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = dict.htmlLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.textContent = dict[key].replace(/ /g, '\u00A0').replace(/&/g, '&');
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+      });
+
+      langButtons.forEach(btn => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle("bg-alabaster", isActive);
+        btn.classList.toggle("text-obsidian", isActive);
+        btn.classList.toggle("font-medium", isActive);
+        btn.classList.toggle("text-stone", !isActive);
+        btn.classList.toggle("font-light", !isActive);
+      });
+
+      renderGallery(activeFilter);
+      if (!lightbox.classList.contains("pointer-events-none")) {
+        updateLightboxContent();
+      }
+    }
+
+    // Render gallery cards
+    function renderGallery(filter = "all") {
+      activeFilter = filter;
+      filteredWorks = filter === "all"
+        ? [...PORTFOLIO_WORKS]
+        : PORTFOLIO_WORKS.filter(item => item.category === filter);
+
+      const categoryLabels = TRANSLATIONS[currentLang].categories;
+      galleryGrid.innerHTML = "";
+
+      filteredWorks.forEach((work, index) => {
+        const card = document.createElement("article");
+        // When viewing 'all', preserve curated asymmetrical column spans; when filtered, use clean balanced 2-column grid
+        const spanClass = filter === "all" ? work.colSpan : "md:col-span-6";
+        card.className = `gallery-card group cursor-pointer ${spanClass} reveal`;
+        card.style.transitionDelay = `${(index % 3) * 80}ms`;
+
+        const categoryLabel = categoryLabels[work.category] || work.category;
+
         card.innerHTML = `
-          <div class="gallery-thumb">
-            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+          <div class="gallery-img-wrap ${work.aspect} w-full border border-hairline/70">
+            <img
+              src="${work.image}"
+              onerror="this.onerror=null; this.src='https://placehold.co/1000x1250/151413/9e9a93?text=${encodeURIComponent(work.title)}';"
+              alt="${work.title}"
+              loading="lazy"
+              class="w-full h-full object-cover object-top filter contrast-[1.06] saturate-[0.82] brightness-[0.94] group-hover:brightness-100"
+            />
           </div>
-          <div class="gallery-meta">
-            <span class="title">${item.title}</span>
-            <span class="cat">${catLabel}</span>
+          <div class="mt-4 flex items-baseline justify-between gap-4">
+            <h3 class="font-serif text-lg sm:text-xl font-light text-alabaster tracking-[0.02em] group-hover:text-stone transition-colors">
+              ${work.title}
+            </h3>
+            <span class="text-[9px] tracking-widest-editorial uppercase text-stone font-light shrink-0">
+              ${categoryLabel}
+            </span>
           </div>
         `;
-        card.addEventListener('click', () => openLightbox(idx));
+
+        card.addEventListener("click", () => openLightbox(index));
         galleryGrid.appendChild(card);
+      });
+
+      observeReveals();
+    }
+
+    // IntersectionObserver for smooth scroll fade-ins
+    function observeReveals() {
+      const elements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      elements.forEach(el => {
+        if (!el.classList.contains("is-visible")) {
+          observer.observe(el);
+        }
       });
     }
 
-    function openLightbox(idx) {
-      currentIndex = idx;
-      const item = visibleItems[currentIndex];
-      lightboxImg.src = item.src;
-      lightboxCaption.textContent = item.title;
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
+    // Language button click handlers
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Category filter click handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => {
+          b.classList.remove("active", "text-alabaster");
+          b.classList.add("text-stone");
+        });
+        btn.classList.add("active", "text-alabaster");
+        btn.classList.remove("text-stone");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    // Lightbox logic
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightbox.classList.remove("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "hidden";
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
+      lightbox.classList.add("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "";
     }
 
-    function stepLightbox(dir) {
-      currentIndex = (currentIndex + dir + visibleItems.length) % visibleItems.length;
-      const item = visibleItems[currentIndex];
-      lightboxImg.src = item.src;
-      lightboxCaption.textContent = item.title;
+    function updateLightboxContent() {
+      const work = filteredWorks[currentLightboxIndex];
+      if (!work) return;
+      const categoryLabel = TRANSLATIONS[currentLang].categories[work.category] || work.category;
+      lightboxImg.style.opacity = "0";
+      setTimeout(() => {
+        lightboxImg.src = work.image;
+        lightboxImg.alt = work.title;
+        lightboxTitle.textContent = work.title;
+        lightboxMeta.textContent = `${categoryLabel}  ·  ${work.note}`;
+        const cur = String(currentLightboxIndex + 1).padStart(2, "0");
+        const tot = String(filteredWorks.length).padStart(2, "0");
+        lightboxCounter.textContent = `${cur} / ${tot}`;
+        lightboxImg.style.opacity = "1";
+      }, 150);
     }
 
-    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-    document.getElementById('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
-    document.getElementById('lightboxNext').addEventListener('click', () => stepLightbox(1));
-    lightbox.addEventListener('click', (e) => {
+    function prevImage() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredWorks.length) % filteredWorks.length;
+      updateLightboxContent();
+    }
+
+    function nextImage() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredWorks.length;
+      updateLightboxContent();
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrev.addEventListener("click", prevImage);
+    lightboxNext.addEventListener("click", nextImage);
+    lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') stepLightbox(1);
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    // Keyboard navigation for Lightbox
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("pointer-events-none")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") prevImage();
+      if (e.key === "ArrowRight") nextImage();
     });
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderGallery();
-      });
+    // Header scroll backdrop transition
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        header.classList.add("bg-obsidian/90", "backdrop-blur-md", "border-b", "border-hairline");
+      } else {
+        header.classList.remove("bg-obsidian/90", "backdrop-blur-md", "border-b", "border-hairline");
+      }
     });
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('[data-en][data-es]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${lang}`);
-      });
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-      document.documentElement.lang = lang;
-      renderGallery();
+    // Mobile menu toggle
+    let menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        burgerTop.classList.add("rotate-45", "translate-y-[3.5px]");
+        burgerBottom.classList.add("-rotate-45", "-translate-y-[3.5px]", "w-6");
+        document.body.style.overflow = "hidden";
+      } else {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+        burgerTop.classList.remove("rotate-45", "translate-y-[3.5px]");
+        burgerBottom.classList.remove("-rotate-45", "-translate-y-[3.5px]", "w-6");
+        document.body.style.overflow = "";
+      }
     }
+    mobileMenuBtn.addEventListener("click", toggleMenu);
+    mobileNavLinks.forEach(link => link.addEventListener("click", () => {
+      if (menuOpen) toggleMenu();
+    }));
 
-    renderGallery();
+    // Inquiry form handling
+    const inquiryForm = document.getElementById("inquiry-form");
+    const formConfirmation = document.getElementById("form-confirmation");
+    const resetFormBtn = document.getElementById("reset-form-btn");
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      inquiryForm.classList.add("hidden");
+      formConfirmation.classList.remove("hidden");
+    });
+
+    resetFormBtn.addEventListener("click", () => {
+      inquiryForm.reset();
+      formConfirmation.classList.add("hidden");
+      inquiryForm.classList.remove("hidden");
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Initialize
+    window.addEventListener("DOMContentLoaded", () => {
+      applyLanguage("en");
+      observeReveals();
+    });
   </script>
 </body>
 </html>
