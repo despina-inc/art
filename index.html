@@ -161,6 +161,17 @@
     .animate-scroll-line {
       animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
+    /* Desktop hero: copy left, portrait right. Mobile is unchanged. */
+    @media (min-width: 900px) {
+      #hero { justify-content: center; align-items: flex-start; }
+      #hero > .z-0 { left: 50%; top: 5rem; }
+      #hero > .z-0 > div { display: none; }
+      #hero > .z-0 img { object-position: 50% 0; transform: none; filter: saturate(.85) contrast(1.04); }
+      #hero > .z-10 { width: 50%; max-width: none; margin: 0; padding: 0 3.5rem; text-align: left; }
+      #hero > .z-10 h1 { font-size: clamp(2.75rem, 4.4vw, 4.5rem); }
+      #hero > .z-10 p { margin-left: 0; }
+      #hero > .z-10 > div { align-items: flex-start; }
+    }
   </style>
 </head>
 <body class="bg-obsidian text-alabaster selection:bg-alabaster selection:text-obsidian">
@@ -605,9 +616,9 @@
         portfolioKicker: 'Archive &nbsp;/&nbsp; Selected Works',
         portfolioHeading: 'Curated <span class="italic">Portraits</span>',
         filterAll: 'All',
-        filterFineArt: 'Fine Art / Authorial Portraiture',
-        filterEditorial: 'Editorial',
-        filterPrivate: 'Private Portraits',
+        filterFineArt: 'Stillness',
+        filterEditorial: 'Line and Colour',
+        filterPrivate: 'Black and White',
         manifestoKicker: 'Philosophy',
         manifestoHeading: 'Authorial <span class="italic">Portraiture</span>',
         manifestoLead: 'We approach portraiture not as documentation, but as an enduring study of light, shadow, and human presence.',
@@ -664,9 +675,9 @@
         resetBtn: 'Send Another Message',
         lightboxClose: 'Close',
         categories: {
-          'fine-art': 'Fine Art / Authorial Portraiture',
-          editorial: 'Editorial',
-          private: 'Private Portrait'
+          'fine-art': 'Stillness',
+          editorial: 'Line and Colour',
+          private: 'Black and White'
         }
       },
       es: {
@@ -683,9 +694,9 @@
         portfolioKicker: 'Archivo &nbsp;/&nbsp; Obras Seleccionadas',
         portfolioHeading: 'Retratos <span class="italic">Curados</span>',
         filterAll: 'Todo',
-        filterFineArt: 'Fine Art / Retrato de Autor',
-        filterEditorial: 'Editorial',
-        filterPrivate: 'Retratos Privados',
+        filterFineArt: 'Quietud',
+        filterEditorial: 'Línea y color',
+        filterPrivate: 'Blanco y negro',
         manifestoKicker: 'Filosofía',
         manifestoHeading: 'Retrato <span class="italic">de Autor</span>',
         manifestoLead: 'Abordamos el retrato no como documentación, sino como un estudio perdurable de la luz, la sombra y la presencia humana.',
@@ -742,88 +753,48 @@
         resetBtn: 'Enviar Otro Mensaje',
         lightboxClose: 'Cerrar',
         categories: {
-          'fine-art': 'Fine Art / Retrato de Autor',
-          editorial: 'Editorial',
-          private: 'Retrato Privado'
+          'fine-art': 'Quietud',
+          editorial: 'Línea y color',
+          private: 'Blanco y negro'
         }
       }
     };
 
-    // Curated portfolio archive data with varied aspect ratios and editorial layout spans
+    // Order = reading order on desktop and mobile
     const PORTFOLIO_WORKS = [
-      {
-        id: 1,
-        title: "The Winter Veil",
-        category: "fine-art",
-        note: "Single softbox feathering · Medium Format · Northampton",
-        image: "1.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-5"
-      },
-      {
-        id: 2,
-        title: "Stillness in Sable",
-        category: "editorial",
-        note: "High-key studio strobe · 50mm f/4.0 · Atelier · London",
-        image: "GS7_0866.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-7 md:mt-16"
-      },
-      {
-        id: 3,
-        title: "Severina",
-        category: "fine-art",
-        note: "Soft studio key · 50mm f/5.6 · Monochrome",
-        image: "10.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-8"
-      },
-      {
-        id: 4,
-        title: "Shearling Vigil",
-        category: "private",
-        note: "Muted studio key · 50mm f/4.0 · Atelier",
-        image: "GS7_1319,OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-4 md:mt-12"
-      },
-      {
-        id: 5,
-        title: "Profile in Sable",
-        category: "fine-art",
-        note: "Soft studio light · 50mm f/4.5 · Atelier · London",
-        image: "GS7_0567.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-4"
-      },
-      {
-        id: 6,
-        title: "Burgundy & Obsidian",
-        category: "editorial",
-        note: "Sculpted studio light · 50mm f/6.3 · Atelier · London",
-        image: "GS7_3265-copia.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-5 md:mt-20"
-      },
-      {
-        id: 7,
-        title: "Tailored Quiet",
-        category: "private",
-        note: "Restrained studio key · 50mm f/4.5 · Monochrome",
-        image: "3.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-3"
-      },
-      {
-        id: 8,
-        title: "Tide & Tailoring",
-        category: "editorial",
-        note: "Sculpted studio light · 50mm f/4.0 · Monochrome · Europe",
-        image: "GS7_0712.OPT_IG.jpg",
-        aspect: "aspect-[3/4]",
-        colSpan: "md:col-span-10 md:col-start-2 mt-4"
-      }
+      // Series I on screen: Line and Colour
+      { id: 1,  title: "Burgundy",      category: "editorial", note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_3265-copia.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-6" },
+      { id: 2,  title: "Pinstripe",     category: "editorial", note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_2104.OPT_IG.jpg",       aspect: "aspect-[3/4]", colSpan: "md:col-span-4 md:col-start-8 md:mt-40" },
+      { id: 3,  title: "Rust",          category: "editorial", note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_1329,OPT_IG.jpg",       aspect: "aspect-[3/4]", colSpan: "md:col-span-4 md:col-start-2" },
+      { id: 4,  title: "Leather",       category: "editorial", note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_2139-copia.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-5 md:col-start-7 md:mt-24" },
+
+      // Series II on screen: In Black and White
+      { id: 5,  title: "Band",          category: "private",   note: { en: "Studio, black and white", es: "Estudio, blanco y negro" }, image: "GS7_0624.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-6 md:col-start-4" },
+      { id: 6,  title: "Over the Collar", category: "private", note: { en: "Studio, black and white", es: "Estudio, blanco y negro" }, image: "GS7_9715.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-5 md:col-start-1" },
+      { id: 7,  title: "Lapel",         category: "private",   note: { en: "Studio, black and white", es: "Estudio, blanco y negro" }, image: "GS7_1046,OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-4 md:col-start-8 md:mt-32" },
+      { id: 8,  title: "Turn",          category: "private",   note: { en: "Studio, black and white", es: "Estudio, blanco y negro" }, image: "GS7_0886.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-5 md:col-start-4" },
+
+      // Series III on screen: Stillness
+      { id: 9,  title: "Upward",        category: "fine-art",  note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_3442.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-5 md:col-start-2" },
+      { id: 10, title: "Away",          category: "fine-art",  note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_3563,OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-4 md:col-start-8 md:mt-40" },
+      { id: 11, title: "Hand to Neck",  category: "fine-art",  note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_3401.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-4 md:col-start-2" },
+      { id: 12, title: "Facing",        category: "fine-art",  note: { en: "Studio, colour", es: "Estudio, color" }, image: "GS7_3310.OPT_IG.jpg", aspect: "aspect-[3/4]", colSpan: "md:col-span-6 md:col-start-4" }
     ];
+
+    const SERIES = {
+      editorial: {
+        en: ["Line and Colour", "Dark grounds, strong colour and a body that holds its shape."],
+        es: ["Línea y color", "Fondos oscuros, color intenso y un cuerpo que sostiene la forma."]
+      },
+      private: {
+        en: ["In Black and White", "Clean light and close direction, with nothing to hide behind."],
+        es: ["En blanco y negro", "Luz limpia y dirección cercana, sin nada detrás de lo que esconderse."]
+      },
+      "fine-art": {
+        en: ["Stillness", "Quiet portraits against grey, made by taking things away."],
+        es: ["Quietud", "Retratos serenos sobre gris, hechos quitando elementos."]
+      }
+    };
 
     let currentLang = "en";
     let activeFilter = "all";
@@ -896,6 +867,15 @@
       galleryGrid.innerHTML = "";
 
       filteredWorks.forEach((work, index) => {
+        // series heading above the first picture of each series
+        if (index === 0 || filteredWorks[index - 1].category !== work.category) {
+          const [name, text] = SERIES[work.category][currentLang];
+          const head = document.createElement("header");
+          head.className = "md:col-span-12 pt-10 border-t border-hairline reveal";
+          head.innerHTML = `<h3 class="font-serif text-3xl font-light text-alabaster mb-2">${name}</h3>
+            <p class="text-sm font-light text-stone">${text}</p>`;
+          galleryGrid.appendChild(head);
+        }
         const card = document.createElement("article");
         const spanClass = filter === "all" ? work.colSpan : "md:col-span-6";
         card.className = `gallery-card group cursor-pointer ${spanClass} reveal`;
@@ -989,7 +969,7 @@
         lightboxImg.src = work.image;
         lightboxImg.alt = work.title;
         lightboxTitle.textContent = work.title;
-        lightboxMeta.textContent = `${categoryLabel}  ·  ${work.note}`;
+        lightboxMeta.textContent = `${categoryLabel}  ·  ${work.note[currentLang]}`;
         const cur = String(currentLightboxIndex + 1).padStart(2, "0");
         const tot = String(filteredWorks.length).padStart(2, "0");
         lightboxCounter.textContent = `${cur} / ${tot}`;
