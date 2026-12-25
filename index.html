@@ -1046,23 +1046,43 @@
       if (menuOpen) toggleMenu();
     }));
 
-    // Inquiry form handling
+    // Inquiry form handling (Formspree AJAX)
     const inquiryForm = document.getElementById("inquiry-form");
+    const inquirySubmitBtn = document.getElementById("inquiry-submit-btn");
     const formConfirmation = document.getElementById("form-confirmation");
+    const formError = document.getElementById("form-error");
     const resetFormBtn = document.getElementById("reset-form-btn");
 
-    inquiryForm.addEventListener("submit", (e) => {
+    inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      inquiryForm.classList.add("hidden");
-      formConfirmation.classList.remove("hidden");
+      if (formError) formError.classList.add("hidden");
+      if (inquirySubmitBtn) inquirySubmitBtn.disabled = true;
+
+      try {
+        const res = await fetch(inquiryForm.action, {
+          method: "POST",
+          body: new FormData(inquiryForm),
+          headers: { Accept: "application/json" }
+        });
+
+        if (!res.ok) throw new Error("Formspree error");
+
+        inquiryForm.classList.add("hidden");
+        inquiryForm.reset();
+        formConfirmation.classList.remove("hidden");
+      } catch (err) {
+        if (formError) formError.classList.remove("hidden");
+      } finally {
+        if (inquirySubmitBtn) inquirySubmitBtn.disabled = false;
+      }
     });
 
     resetFormBtn.addEventListener("click", () => {
       inquiryForm.reset();
+      if (formError) formError.classList.add("hidden");
       formConfirmation.classList.add("hidden");
       inquiryForm.classList.remove("hidden");
     });
-
     // Footer year (preserved at 2022)
     document.getElementById("year").textContent = "2022";
 
