@@ -209,10 +209,19 @@
       </div>
 
       <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden z-50 flex flex-col justify-center items-end gap-1.5 w-10 h-10 p-2">
-        <span id="burger-top" class="block w-6 h-[1px] bg-alabaster transition-all duration-300"></span>
-        <span id="burger-bottom" class="block w-4 h-[1px] bg-alabaster transition-all duration-300"></span>
-      </button>
+      <div class="md:hidden z-50 flex items-center gap-3">
+        <a href="https://instagram.com/despina.inc" target="_blank" rel="noopener noreferrer" aria-label="DESPINA.INC on Instagram" class="inline-flex items-center justify-center p-1.5 text-alabaster hover:opacity-80 transition-opacity">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#F4F1EC" />
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="#0E0E0E" stroke-width="1.8" />
+            <circle cx="17.3" cy="6.7" r="1.25" fill="#0E0E0E" />
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="flex flex-col justify-center items-end gap-1.5 w-10 h-10 p-2">
+          <span id="burger-top" class="block w-6 h-[1px] bg-alabaster transition-all duration-300"></span>
+          <span id="burger-bottom" class="block w-4 h-[1px] bg-alabaster transition-all duration-300"></span>
+        </button>
+      </div>
     </div>
   </header>
 
