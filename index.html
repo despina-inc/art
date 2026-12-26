@@ -1101,11 +1101,23 @@
 
     // Initialize
     window.addEventListener("DOMContentLoaded", () => {
-      if (!window.location.hash) {
-        window.scrollTo(0, 0);
-      }
+      resetScrollToTop();
       applyLanguage(currentLang);
       observeReveals();
+    });
+
+    window.addEventListener("load", () => {
+      resetScrollToTop();
+      requestAnimationFrame(() => {
+        resetScrollToTop();
+        setTimeout(resetScrollToTop, 120);
+      });
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        resetScrollToTop();
+      }
     });
 
     window.addEventListener("load", () => {
