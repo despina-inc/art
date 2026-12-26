@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // A refresh always starts at the top: drop any #section left in the address
+    (function () {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload" && location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    })();
+  </script>
  <title>DESPINA.INC — Max Spina | Portrait &amp; Fashion Photographer, England</title>
   <meta name="description" content="DESPINA.INC is the portrait and fashion photography studio of Max Spina, working between England and Pinamar, Argentina." />
 
@@ -241,8 +251,8 @@
       <button type="button" data-lang="es" class="lang-btn px-4 py-2 text-stone hover:text-alabaster font-light transition-colors cursor-pointer">ESP</button>
     </div>
 
-    <p class="mt-10 text-[10px] tracking-widest-editorial uppercase text-stone font-light">
-      Northampton · London · International
+    <p data-i18n="menuPlaces" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-stone font-light">
+      England · Pinamar · International
     </p>
   </div>
 
@@ -348,7 +358,7 @@
                 Rooted in the traditions of fine art portraiture and informed by contemporary fashion photography, each portrait is conceived as an exercise in restraint. Through a considered approach to lighting and composition, we shape form and character, allowing silence, gesture, and expression to define the frame.
               </p>
               <p data-i18n-html="manifestoCol2">
-                Each photograph is individually refined through a restrained tonal process, favouring painterly depth, subtle contrast, and timeless finishes over passing visual trends.<br /><br />Conceived to transcend the digital image, the work finds its fullest expression as a lasting photographic object, presented on archival fine art prints.
+                Each photograph is individually refined through a restrained tonal process, favouring painterly depth, subtle contrast, and a quiet finish over passing visual trends.<br /><br />Conceived to transcend the digital image, the work finds its fullest expression as a lasting photographic object, as an archival fine art print.
               </p>
             </div>
           </div>
@@ -408,10 +418,10 @@
               <span data-i18n="step3Label" class="text-[10px] tracking-widest-editorial text-bone-muted uppercase block mb-8">03 &nbsp;/&nbsp; Artwork</span>
               <h3 data-i18n="step3Title" class="font-serif text-2xl sm:text-3xl font-light text-bone-ink mb-5">Retouching &amp; Fine Art Prints</h3>
               <p data-i18n-html="step3Desc" class="text-sm font-light leading-relaxed text-bone-muted">
-                Selected photographs undergo individual refinement, with careful attention to tonal depth, colour, texture, and detail.<br /><br />The finished work can be commissioned as a collection of refined digital portraits or elevated into a physical fine art edition, produced using archival printing processes and complemented by bespoke framing options.
+                Selected photographs undergo individual refinement, with careful attention to tonal depth, colour, texture, and detail.<br /><br />The finished work can be commissioned as a collection of refined digital portraits or elevated into a physical fine art edition, produced using archival printing processes and complemented by framing options.
               </p>
             </div>
-            <p data-i18n="step3Meta" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-bone-muted/80">Digital Portraits · Archival Fine Art Prints · Bespoke Framing</p>
+            <p data-i18n="step3Meta" class="mt-10 text-[10px] tracking-widest-editorial uppercase text-bone-muted/80">Digital Portraits · Archival Fine Art Prints · Framing</p>
           </div>
         </div>
 
@@ -459,7 +469,7 @@
             </div>
 
             <p data-i18n-html="aboutLead" class="text-base sm:text-lg font-light leading-relaxed text-alabaster/88 max-w-2xl">
-              Founded and led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC is an independent photographic atelier specialising in luxury portraiture and fashion editorials.
+              Founded and led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC is an independent photographic atelier specialising in portraiture and fashion editorials.
             </p>
 
             <p data-i18n-html="aboutBody" class="text-sm font-light leading-relaxed text-stone max-w-2xl">
@@ -586,7 +596,7 @@
           spinadigital@gmail.com
         </a>
       </div>
-      <p>&copy; <span id="year">2026</span> DESPINA.INC &nbsp;·&nbsp; Pinamar &amp; United Kingdom</p>
+      <p>&copy; <span id="year">2026</span> DESPINA.INC &nbsp;·&nbsp; <span data-i18n="footerPlaces">Pinamar &amp; United Kingdom</span></p>
     </div>
   </footer>
 
@@ -630,10 +640,12 @@
         navSittings: 'Private Sittings',
         navAbout: 'About',
         navContact: 'Contact',
-        heroLocation: 'England &nbsp;·&nbsp; Pinamar &nbsp;·&nbsp; International',
+        heroLocation: 'England &nbsp;·&nbsp; Pinamar &nbsp;·&nbsp; By appointment',
         heroTitle: 'Fine Art Portraiture<br /><span class="italic font-light text-alabaster/90">&amp; Editorial</span>',
         heroSubtitle: 'Portraits and fashion stories by Max Spina, directed from both sides of the camera.',
         heroCta: 'Explore Works',
+        menuPlaces: 'England · Pinamar · International',
+        footerPlaces: 'Pinamar &amp; United Kingdom',
         portfolioKicker: 'Archive &nbsp;/&nbsp; Selected Works',
         portfolioHeading: 'Curated <span class="italic">Portraits</span>',
         filterAll: 'All',
@@ -644,7 +656,7 @@
         manifestoHeading: 'Authorial <span class="italic">Portraiture</span>',
         manifestoLead: 'We approach portraiture not as documentation, but as an enduring study of light, shadow, and human presence.',
         manifestoCol1: 'Rooted in the traditions of fine art portraiture and informed by contemporary fashion photography, each portrait is conceived as an exercise in restraint. Through a considered approach to lighting and composition, we shape form and character, allowing silence, gesture, and expression to define the frame.',
-        manifestoCol2: 'Each photograph is individually refined through a restrained tonal process, favouring painterly depth, subtle contrast, and timeless finishes over passing visual trends.<br /><br />Conceived to transcend the digital image, the work finds its fullest expression as a lasting photographic object, presented on archival fine art prints.',
+        manifestoCol2: 'Each photograph is individually refined through a restrained tonal process, favouring painterly depth, subtle contrast, and a quiet finish over passing visual trends.<br /><br />Conceived to transcend the digital image, the work finds its fullest expression as a lasting photographic object, as an archival fine art print.',
         sittingsKicker: 'Private Sittings',
         sittingsHeading: 'Personal Portraiture<br /><span class="italic">Private Commissions</span>',
         sittingsDesc: 'A considered approach to personal portraiture, offered through a limited number of private commissions. Each sitting is individually conceived and arranged by appointment, at the atelier, on location, or at selected destinations internationally.',
@@ -658,13 +670,13 @@
         step2Meta: 'Atelier · On Location · International',
         step3Label: '03 &nbsp;/&nbsp; Artwork',
         step3Title: 'Retouching & Fine Art Prints',
-        step3Desc: 'Selected photographs undergo individual refinement, with careful attention to tonal depth, colour, texture, and detail.<br /><br />The finished work can be commissioned as a collection of refined digital portraits or elevated into a physical fine art edition, produced using archival printing processes and complemented by bespoke framing options.',
-        step3Meta: 'Digital Portraits · Archival Fine Art Prints · Bespoke Framing',
+        step3Desc: 'Selected photographs undergo individual refinement, with careful attention to tonal depth, colour, texture, and detail.<br /><br />The finished work can be commissioned as a collection of refined digital portraits or elevated into a physical fine art edition, produced using archival printing processes and complemented by framing options.',
+        step3Meta: 'Digital Portraits · Archival Fine Art Prints · Framing',
         sittingsAvailability: 'Available for Q1–Q2 2027 Private Sittings & Editorial Assignments.',
         sittingsCta: 'Request a Sitting',
         aboutRole: 'Creative Direction',
         aboutKicker: 'About & Studio',
-        aboutLead: 'Founded and led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC is an independent photographic atelier specialising in luxury portraiture and fashion editorials.',
+        aboutLead: 'Founded and led by photographer and creative director <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC is an independent photographic atelier specialising in portraiture and fashion editorials.',
         aboutBody: 'With over a decade of international experience in the modelling and fashion industries, alongside several years working as a fashion and campaign photographer, Max brings a perspective shaped by both sides of the camera. This dual experience informs an intuitive approach to creative direction, composition, expression, and the relationship between subject and photographer.<br /><br />Rooted in a fine art sensibility and influenced by contemporary fashion imagery, the atelier explores the interplay of light, form, texture, and human presence. Its intimate, independent approach allows each project to develop with individual attention and a distinct visual perspective.<br /><br />Working between Pinamar, Argentina, the United Kingdom, and international destinations, DESPINA.INC undertakes private portrait commissions, model portfolios, fashion editorials, and selected campaign projects.',
         statYears: 'Years in Fashion',
         statYearsSub: 'International modelling experience',
@@ -711,9 +723,12 @@
         navSittings: 'Sesiones Privadas',
         navAbout: 'Estudio',
         navContact: 'Contacto',
-        heroLocation: 'Inglaterra &nbsp;·&nbsp; Pinamar &nbsp;·&nbsp; Internacional',
+        heroLocation: 'Inglaterra &nbsp;·&nbsp; Pinamar &nbsp;·&nbsp; Con cita previa',
         heroTitle: 'Retrato Fine Art<br /><span class="italic font-light text-alabaster/90">&amp; Editorial</span>',
         heroSubtitle: 'Retratos e historias de moda de Max Spina, dirigidos desde ambos lados de la cámara.',
+        heroCta: 'Explorar Obras',
+        menuPlaces: 'Inglaterra · Pinamar · Internacional',
+        footerPlaces: 'Pinamar y Reino Unido',
         portfolioKicker: 'Archivo &nbsp;/&nbsp; Obras Seleccionadas',
         portfolioHeading: 'Retratos <span class="italic">Curados</span>',
         filterAll: 'Todo',
@@ -724,8 +739,8 @@
         manifestoHeading: 'Retrato <span class="italic">de Autor</span>',
         manifestoLead: 'Abordamos el retrato no como documentación, sino como un estudio perdurable de la luz, la sombra y la presencia humana.',
         manifestoCol1: 'Con raíz en la tradición del retrato artístico e influenciado por la fotografía contemporánea de moda, cada obra se concibe como un ejercicio de contención. Mediante una dirección cuidada de la luz y la composición, esculpimos la forma y el carácter para que el silencio, el gesto y la expresión definan el encuadre.',
-        manifestoCol2: 'Cada fotografía se refina de manera individual con un proceso tonal contenido, privilegiando la profundidad pictórica, el contraste sutil y los acabados atemporales frente a las tendencias pasajeras.<br /><br />Pensada para trascender la imagen digital, la obra encuentra su máxima expresión como objeto fotográfico perdurable, presentado en papel de algodón de calidad de museo.',
-        sittingsKicker: 'Experiencia a Medida',
+        manifestoCol2: 'Cada fotografía se refina de manera individual con un proceso tonal contenido, privilegiando la profundidad pictórica, el contraste sutil y un acabado sereno frente a las tendencias pasajeras.<br /><br />Pensada para trascender la imagen digital, la obra encuentra su máxima expresión como objeto fotográfico perdurable, como copia fine art de archivo.',
+        sittingsKicker: 'Sesiones Privadas',
         sittingsHeading: 'Retrato Personal<br /><span class="italic">Encargos Privados</span>',
         sittingsDesc: 'Una aproximación reflexiva al retrato personal, ofrecida a través de un número limitado de encargos privados. Cada sesión se concibe y coordina con cita previa, en el atelier, en locación o en destinos internacionales selectos.',
         step1Label: '01 &nbsp;/&nbsp; Dirección',
@@ -738,13 +753,13 @@
         step2Meta: 'Atelier · En Locación · Internacional',
         step3Label: '03 &nbsp;/&nbsp; Obra',
         step3Title: 'Retoque e Impresiones Fine Art',
-        step3Desc: 'Las fotografías seleccionadas atraviesan un refinamiento individual con especial atención a la profundidad tonal, el color, la textura y el detalle.<br /><br />La obra final puede encargarse como una colección de retratos digitales refinados o elevarse a una edición física fine art, producida con procesos de impresión de archivo y opciones de enmarcación a medida.',
-        step3Meta: 'Retratos Digitales · Impresiones de Archivo · Enmarcación a Medida',
+        step3Desc: 'Las fotografías seleccionadas atraviesan un refinamiento individual con especial atención a la profundidad tonal, el color, la textura y el detalle.<br /><br />La obra final puede encargarse como una colección de retratos digitales refinados o elevarse a una edición física fine art, producida con procesos de impresión de archivo y opciones de enmarcación.',
+        step3Meta: 'Retratos Digitales · Impresiones de Archivo · Enmarcación',
         sittingsAvailability: 'Disponibilidad Q1–Q2 2027 para Sesiones Privadas y encargos editoriales.',
         sittingsCta: 'Solicitar Sesión',
         aboutRole: 'Dirección Creativa',
         aboutKicker: 'Estudio & Trayectoria',
-        aboutLead: 'Fundado y dirigido por el fotógrafo y director creativo <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC es un atelier fotográfico independiente especializado en retrato de lujo y editoriales de moda.',
+        aboutLead: 'Fundado y dirigido por el fotógrafo y director creativo <strong class="font-normal text-alabaster">Max Spina</strong>, DESPINA.INC es un atelier fotográfico independiente especializado en retrato y editoriales de moda.',
         aboutBody: 'Con más de una década de experiencia internacional en las industrias del modelaje y la moda, junto a varios años trabajando como fotógrafo de moda y campañas, Max aporta una perspectiva formada en ambos lados de la cámara. Esta doble experiencia nutre un enfoque intuitivo para la dirección creativa, la composición, la expresión y el vínculo entre el retratado y el fotógrafo.<br /><br />Con una sensibilidad artística e influenciado por la imagen contemporánea de moda, el atelier explora el diálogo entre la luz, la forma, la textura y la presencia humana. Su carácter íntimo e independiente permite que cada proyecto se desarrolle con atención individual y una mirada visual propia.<br /><br />Trabajando entre Pinamar, Argentina, el Reino Unido y destinos internacionales, DESPINA.INC realiza encargos de retrato privado, portfolios para modelos, editoriales de moda y proyectos de campaña seleccionados.',
         statYears: 'Años en Moda',
         statYearsSub: 'Experiencia internacional en modelaje',
@@ -756,7 +771,7 @@
         contactDesc: 'Para sesiones privadas de retrato, reservas editoriales y adquisición de impresiones, envíanos una nota breve. Todas las consultas reciben respuesta personal en dos días hábiles.',
         galleryCtaLabel: 'Copias, books y encargos',
         galleryCtaLink: 'Consultar &rarr;',
-        formError: 'No se pudo enviar tu mensaje en este momento. Por favor escribí directamente a <a href="mailto:spinadigital@gmail.com" class="underline hover:text-stone transition-colors">spinadigital@gmail.com</a>.',
+        formError: 'No se pudo enviar tu mensaje en este momento. Por favor escribe directamente a <a href="mailto:spinadigital@gmail.com" class="underline hover:text-stone transition-colors">spinadigital@gmail.com</a>.',
         labelName: 'Nombre Completo *',
         labelEmail: 'Correo Electrónico *',
         labelType: 'Tipo de Sesión',
@@ -822,7 +837,8 @@
       }
     };
 
-    let currentLang = localStorage.getItem("despina_lang") || "en";
+    let currentLang = "en";
+    try { currentLang = localStorage.getItem("despina_lang") || "en"; } catch (e) {}
     let activeFilter = "all";
     let filteredWorks = [...PORTFOLIO_WORKS];
     let currentLightboxIndex = 0;
@@ -849,7 +865,7 @@
 
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : "en";
-      localStorage.setItem('despina_lang', currentLang);
+      try { localStorage.setItem('despina_lang', currentLang); } catch (e) {}
       const dict = TRANSLATIONS[currentLang];
       document.documentElement.lang = dict.htmlLang;
 
@@ -1110,6 +1126,16 @@
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     }
+
+    // Menu links scroll to their section without adding #section to the address
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    });
 
     // Initialize
     window.addEventListener("DOMContentLoaded", () => {
