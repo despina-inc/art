@@ -63,18 +63,14 @@
       background-color: #F4F1EC;
       color: #0E0E0E;
     }
-
-    /* Subtle photographic film grain overlay */
-    .grain-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      opacity: 0.032;
-      background-image: radial-gradient(rgba(244, 241, 236, 0.8) 0.5px, transparent 0.5px);
+   
+    /* Film grain: page backgrounds only, never over photographs */
+    main > section,
+    footer {
+      background-image: radial-gradient(rgba(244, 241, 236, 0.026) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
     }
-
+    
     /* Slow gallery reveal animation */
     .reveal {
       opacity: 0;
