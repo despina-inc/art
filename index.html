@@ -814,7 +814,7 @@
       }
     };
 
-    let currentLang = "en";
+    let currentLang = localStorage.getItem("despina_lang") || "en";
     let activeFilter = "all";
     let filteredWorks = [...PORTFOLIO_WORKS];
     let currentLightboxIndex = 0;
