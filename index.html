@@ -841,6 +841,7 @@
 
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : "en";
+      localStorage.setItem('despina_lang', currentLang);
       const dict = TRANSLATIONS[currentLang];
       document.documentElement.lang = dict.htmlLang;
 
