@@ -1096,8 +1096,20 @@
       formConfirmation.classList.add("hidden");
       inquiryForm.classList.remove("hidden");
     });
-    // Footer year (preserved at 2026)
+     // Footer year (preserved at 2026)
     document.getElementById("year").textContent = "2026";
+
+    // Disable automatic scroll restoration before load/refresh settles
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    function resetScrollToTop() {
+      if (window.location.hash) return;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
 
     // Initialize
     window.addEventListener("DOMContentLoaded", () => {
@@ -1117,12 +1129,6 @@
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) {
         resetScrollToTop();
-      }
-    });
-
-    window.addEventListener("load", () => {
-      if (!window.location.hash) {
-        requestAnimationFrame(() => window.scrollTo(0, 0));
       }
     });
   </script>
