@@ -179,6 +179,8 @@
     .animate-scroll-line {
       animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
+    /* Room for the back-to-top arrow under the footer text */
+    body footer[class] { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
     /* Desktop hero: copy left, portrait right. Mobile is unchanged. */
     @media (min-width: 900px) {
       #hero { justify-content: center; align-items: flex-start; }
@@ -708,6 +710,7 @@
         heroCta: 'Explore Works',
         menuPlaces: 'Northampton · Pinamar · International',
         footerPlaces: 'Pinamar &amp; United Kingdom',
+        backToTop: 'Back to top',
         portfolioKicker: 'Archive &nbsp;/&nbsp; Selected Works',
         portfolioHeading: 'Curated <span class="italic">Portraits</span>',
         filterAll: 'All',
@@ -820,6 +823,7 @@
         heroCta: 'Explorar Obras',
         menuPlaces: 'Northampton · Pinamar · Internacional',
         footerPlaces: 'Pinamar y Reino Unido',
+        backToTop: 'Volver arriba',
         portfolioKicker: 'Archivo &nbsp;/&nbsp; Obras Seleccionadas',
         portfolioHeading: 'Retratos <span class="italic">Curados</span>',
         filterAll: 'Todo',
@@ -997,6 +1001,11 @@
       document.querySelectorAll("[data-i18n-html]").forEach(el => {
         const key = el.dataset.i18nHtml;
         if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        const key = el.dataset.i18nAria;
+        if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
       });
 
       document.querySelectorAll("[data-i18n-alt]").forEach(el => {
@@ -1283,6 +1292,31 @@
         resetScrollToTop();
       }
     });
+  </script>
+
+  <!-- Back to top: appears near the bottom of the page -->
+  <button id="back-to-top" type="button" data-i18n-aria="backToTop" aria-label="Back to top"
+    class="fixed right-4 sm:right-8 z-30 w-11 h-11 flex items-center justify-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-sm transition-opacity duration-500 hover:bg-black/50 opacity-0 invisible"
+    style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </button>
+  <script>
+    (function () {
+      var b = document.getElementById("back-to-top");
+      function update() {
+        var left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        var show = window.scrollY > window.innerHeight && left < 300;
+        b.classList.toggle("opacity-0", !show);
+        b.classList.toggle("invisible", !show);
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      b.addEventListener("click", function () {
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+      });
+      update();
+    })();
   </script>
 </body>
 </html>
